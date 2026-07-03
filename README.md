@@ -33,23 +33,37 @@ This smart helmet addresses all three.
 ## System Architecture
 
 ```
-┌──────────────────────────────────────────────────────┐
-│                    SMART HELMET                       │
-│                                                       │
-│  [FSR] ──────────────────┐                           │
-│  [MQ-3 Alcohol Sensor] ──┤                           │
-│  [MPU9250 IMU] ──────────┼──► [Arduino Uno/Nano]    │
-│  [Reed Switch] ──────────┤         │        │        │
-│  [Neo-6M GPS] ───────────┘     [Buzzer]  [HC-05 BT] │
-│                                              │        │
-└──────────────────────────────────────────────┼───────┘
-                                               │
-                                    ┌──────────▼──────────┐
-                                    │   Android App        │
-                                    │  - Live alerts        │
-                                    │  - Crash location     │
-                                    │  - Alcohol warning    │
-                                    └──────────────────────┘
+SMART HELMET
+│
+├── SENSORS
+│   ├── FSR (Force Sensitive Resistor)
+│   │   └── Detects helmet wear/pressure
+│   ├── MQ-3 Alcohol Sensor
+│   │   └── Detects rider intoxication
+│   ├── MPU9250 IMU
+│   │   └── Detects crash/fall (accel + gyro)
+│   ├── Reed Switch
+│   │   └── Detects helmet strap lock status
+│   └── Neo-6M GPS
+│       └── Tracks real-time location
+│
+├── PROCESSING UNIT
+│   └── Arduino Uno/Nano
+│       └── Reads all sensor data & runs logic
+│
+├── OUTPUT / ALERT DEVICES
+│   ├── Buzzer
+│   │   └── Local audible alert (immediate warning)
+│   └── HC-05 Bluetooth Module
+│       └── Sends data to paired smartphone
+│
+└── ANDROID APP
+    ├── Live Alerts
+    │   └── Real-time notifications to rider/emergency contact
+    ├── Crash Location
+    │   └── Sends GPS coordinates on crash detection
+    └── Alcohol Warning
+        └── Displays intoxication alert, may disable ignition
 ```
 
 ---
@@ -151,7 +165,13 @@ Startup
 
 ## Team
 
-Smart India Hackathon 2025 Submission
+Deepika Sri S
+Akshaya H
+Mohan Babu K
+Yatin Krishna G H 
+Senthil Kumar Seelan
+
+Smart India Hackathon 2025 Prelims
 
 ---
 
